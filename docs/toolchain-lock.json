@@ -1,0 +1,61 @@
+{
+  "blocksds-toolchain": {
+    "FILENAME": "blocksds-toolchain-1.24.0-1-x86_64.pkg.tar.xz",
+    "VERSION": "1.24.0-1",
+    "SHA256SUM": "896b03658aca60fb67a63c8b24a2d795025ea57d2192e893d6824979d1c2d3ba",
+    "URL": "https://codeberg.org/blocksds/sdk"
+  },
+  "runtime-gcc-libs": {
+    "FILENAME": "runtime-gcc-libs-0.3.24-1-x86_64.pkg.tar.xz",
+    "VERSION": "0.3.24-1",
+    "SHA256SUM": "7ee8870d34b637c4ab8e4849cd040ce08337d2fa0504919c8abf87a5acf8379d"
+  },
+  "runtime-musl": {
+    "FILENAME": "runtime-musl-1.2.6-2-x86_64.pkg.tar.xz",
+    "VERSION": "1.2.6-2",
+    "SHA256SUM": "596f85fffa86e4e4a37f0d1b48055ea08337ca4def6bb7231d0dde0b81f950e1",
+    "URL": "http://www.musl-libc.org"
+  },
+  "toolchain-gcc-arm-none-eabi-binutils": {
+    "FILENAME": "toolchain-gcc-arm-none-eabi-binutils-2.47-1-x86_64.pkg.tar.xz",
+    "VERSION": "2.47-1",
+    "SHA256SUM": "f62bfeb8b08ee999e511b44aa57cb3bfa5fff2bd6c7da3b758df00540888163e",
+    "URL": "http://www.gnu.org/software/binutils"
+  },
+  "runtime-zlib": {
+    "FILENAME": "runtime-zlib-1.3.2-1-x86_64.pkg.tar.xz",
+    "VERSION": "1.3.2-1",
+    "SHA256SUM": "40abdd299da2249cb356c8a7bf15ffdb8fdda95e4a67aa8e0f5f982a381d6282",
+    "URL": "http://zlib.net"
+  },
+  "runtime-zstd": {
+    "FILENAME": "runtime-zstd-1.5.7-1-x86_64.pkg.tar.xz",
+    "VERSION": "1.5.7-1",
+    "SHA256SUM": "ef93cdacf6c921375786f81286b55682c7468b3eb9c86c860576fb2d727afa7c",
+    "URL": "https://github.com/facebook/zstd"
+  },
+  "toolchain-gcc-arm-none-eabi-gcc-libs": {
+    "FILENAME": "toolchain-gcc-arm-none-eabi-gcc-libs-1:16.2.0.r229124.be93d9d35bf-1-x86_64.pkg.tar.xz",
+    "VERSION": "1:16.2.0.r229124.be93d9d35bf-1",
+    "SHA256SUM": "1fcf1df9af21ef82161716f77419c86dce6ca0e1992efad26686e6708cff7a12",
+    "URL": "https://gcc.gnu.org"
+  },
+  "toolchain-gcc-arm-none-eabi-gcc": {
+    "FILENAME": "toolchain-gcc-arm-none-eabi-gcc-1:16.2.0.r229124.be93d9d35bf-1-x86_64.pkg.tar.xz",
+    "VERSION": "1:16.2.0.r229124.be93d9d35bf-1",
+    "SHA256SUM": "e3037dd1b0bee5c3433bda48de73fcdb94e87fbf86ec442c52376c96ac4c0bfa",
+    "URL": "https://gcc.gnu.org"
+  },
+  "toolchain-gcc-arm-none-eabi-picolibc-generic": {
+    "FILENAME": "toolchain-gcc-arm-none-eabi-picolibc-generic-1.8.13.r26367.770d86889-1-any.pkg.tar.xz",
+    "VERSION": "1.8.13.r26367.770d86889-1",
+    "SHA256SUM": "6182b3db3750644bb0acf76ebc4e6c71e32d46ac57859857d21e9efe39662c0d",
+    "URL": "https://codeberg.org/WonderfulToolchain/wf-picolibc"
+  },
+  "toolchain-gcc-arm-none-eabi-libstdcxx-picolibc": {
+    "FILENAME": "toolchain-gcc-arm-none-eabi-libstdcxx-picolibc-16.2.0.r229124.be93d9d35bf-1-any.pkg.tar.xz",
+    "VERSION": "16.2.0.r229124.be93d9d35bf-1",
+    "SHA256SUM": "fc9a01673f955b3ea8feadb030972a911e582cd9277d1fa433a20a31fad2fb7b",
+    "URL": "https://gcc.gnu.org"
+  }
+}

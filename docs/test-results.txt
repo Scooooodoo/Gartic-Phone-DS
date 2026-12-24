@@ -1,0 +1,311 @@
+Successful regression output, aggregated from local runs/retries.
+No physical RF or emulator boot claim.
+
+PASS adaptive pacing preserves 4/2 ms single-guest minima and budgets airtime for every polled receiver
+PASS adaptive pacing rate-limits slowdown and caps the interval under sustained missing replies
+PASS adaptive pacing recovers only after sustained protocol progress and ignores isolated late replies
+PASS adaptive pacing remains correct across the 32-bit millisecond timer wrap
+PASS actual ARM9 rescan -> ARM7 association bytes: native 32-byte GGID/TGID SSID survives advertised names and uses the fresh stream; ordinary joins remain unchanged
+PASS native association isolation: invalid vendor/short data and changed game identity are rejected; diagnostics report the actual driver state/SSID
+PASS Nintendo MP signal: both native threshold sets, all threshold edges, RF gain decoding and valid zero-byte samples
+PASS sparse host polls: strong 30/20/15 Hz reception stays strong; real weak packets still lower the bars
+PASS actual ARM7 signal: game minimum rather than beacon maximum, weakest per frame, 32-frame average, isolated spikes, sustained changes and silence decay
+PASS actual ARM7 signal isolation: parent/destination/direction/length checks, ordinary game frames, parent changes, disconnect/retry reset and no Internet/host/scanning signal
+PASS creator input queue: complete taps survive delayed rendering; 3000 FIFO events, wraparound, overflow and exit cleanup
+Ran 3 tests in 1.452s
+OK
+PASS keyboard: all 95 printable ASCII characters, visible font glyphs, digits on both pages, bounded nonoverlapping touch targets and complete D-pad reachability
+PASS Wii native port 4: validated receipt and final D0 acknowledgment, best-effort E0, preview without a Wii close and no later close timeout
+PASS Wii ending: parent-initiated end after confirmation, cancellation before confirmation, no Wii-close gate and completed receipt surviving immediate peer disconnection
+PASS Wii lifecycle: counter wrap, prolonged user selection with live keepalives, inactivity timeout, Wii cancellation and invalid-Mii rejection without completion
+PASS Wii import diagnostics: unused header flag accepted, exact range/value report, atomic failure and intact raw record retained
+PASS Wii parser: recipient masks, foreign ports, reliable-port footers, 512-byte chunks, aggregate atomicity, short/unknown/reserved frames and 12,000 bounded fuzz inputs
+PASS actual Nintendo IE decoder: short Wii beacons of types 0/1, raw prefix, legacy homebrew fields/order, Download Play length, bounds, OUI and name clamping
+PASS native Mii record: all 46 fields and 853 valid individual values round-trip, with invalid-output atomicity
+PASS late RSA/menu-size/game-size control ACKs survive idle polls after a real command was queued, with exact reconstructed files
+PASS actual manager menu request proves queued RSA acceptance when the separate RSA ACK was lost
+PASS unsolicited size ACK cannot advance a control state before its size command was queued
+scenario,guests,window_ms,wire_packets,shared_boot_packets,shared_game_packets,saved_duplicate_packets
+clean,1,6576,2886,0,0,0
+clean,2,49636,3122,6,2386,2811
+clean,3,53526,3347,6,2386,5795
+clean,4,57334,3572,6,2386,8951
+clean,5,61142,3798,6,2386,12279
+clean,6,65014,4022,6,2386,15783
+clean,7,68822,4248,6,2386,19451
+all-loss,1,7324,3047,0,0,0
+all-loss,2,57432,3564,6,2389,2821
+all-loss,3,65208,4019,6,2391,5822
+all-loss,4,73242,4490,6,2394,9006
+all-loss,5,84296,5147,6,2395,12374
+all-loss,6,91600,5578,6,2395,15933
+all-loss,7,97370,5914,6,2500,19767
+one-weak,7,73950,4533,6,2386,19451
+late-receiver,7,99900,6035,6,2498,18413
+PASS production payload: all bytes reconstructed for one through seven receivers, loss, one weak receiver, late reconnects, actual masks and single-command airtime
+PASS twelve fast downloaded-client reconnects on an occupied AID, with loss/duplicates/corruption, retired Hello rejection, fresh clock/photo barriers and a simultaneous ROM guest
+PASS old Lobby cannot assign a fresh connection, and malformed reset candidates cannot reach the rejoin path
+PASS complete eight-player Download Play room with four limited guests and four ROM players, selective mode delivery and identical result count
+PASS nine independent rule schedules for 2-8 players, CRC damage at every byte, truncation and invalid modes
+PASS voting with loss, corruption, mixed frame rates and clock offsets; host tie-break; partial/empty ballot timeout
+PASS load acknowledgment barrier, cancellation/reentry, stale ballot rejection and zero extra transfers for Normal
+PASS immediate Start after editing timers: latest settings arrive before mode selection and program validation
+PASS leave before voting: sparse room compaction, limited program load, complete Story, lobby reentry and switching to Normal
+PASS Normal: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Normal: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Knock-Off: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Animation: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Icebreaker: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Complement: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 2 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 3 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 4 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 5 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 6 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 7 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Masterpiece: 8 players, 1 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Story: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 2 players, 2 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Secret: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS lobby and popup have one clean footer through focus, cancel/reopen and a guest withdrawing Ready
+PASS maximum-row UI fixtures: eight long names in lobby, popup, mode loading, animation results and result caching
+PASS Animation results: updated Play/Pause, Previous/Next and lobby touch targets, including their outer edges
+PASS actual mode popup/grid, cancel, all nine touch targets, host authority, selective guest delivery and complete Story match
+PASS actual voting majority and Secret: hidden words/ink remain present in uploaded results
+PASS actual Complement layer: eraser/clear/undo and submitted pixels
+PASS actual Animation layer: eraser/clear/undo and submitted pixels
+PASS Secret: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 2 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 3 players, 3 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 4 players, 4 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 5 players, 5 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 6 players, 6 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 7 players, 7 rounds, mixed installed/limited, full cache and ordered reveal
+PASS Sandwich: 8 players, 8 rounds, mixed installed/limited, full cache and ordered reveal
+PASS drawing export: standard 256x160 BMP, all 40960 pixels and 16 palette colors, correct row/nibble order, bounded frame writes, numbered non-overwriting files, cancellation, existing-file conflict, full disk, invalid directory and missing SD
+PASS Complement: 8 players, 8 rounds, installed, full cache and ordered reveal
+PASS ARM7 local signals: independent AIDs 1-15, all four levels, minimum RSSI/gain decoding, 32-frame smoothing, no-packet decay, parent/destination/source/direction/length checks, empty CF-Ack, MAC reuse, disconnect and host shutdown reset
+PASS saved drawing gallery: newest-first ordering with filename gaps, both bounds, exact pixels/colors, top-down BMPs, empty/missing SD, no folder creation, directory/temp/name filtering, corrupt headers/palette/truncation, file removal and no reads during writes
+PASS eight mixed ROM/Download Play peers: simultaneous chat, loss/duplicates/corruption, independent clocks, exact ordered history, 96-character limit, bounded ring, malformed packets and persistent Mii snapshots
+PASS limited guest rejoin: room history replay, correct own-message identity, fresh request numbering, new name and new-room history reset
+PASS chat during results navigation with loss, complete raw image caches, retained lobby/results history, another round, and no chat during drawing
+PASS chat pending at match start survives transport cancellation and retries once in results without duplicate delivery
+PASS reactions: eight mixed ROM/Download Play peers, concurrent add/change/remove, exact counts and ownership, loss/duplicates/corruption, malformed/stale/forged packets, history replay on rejoin and message eviction
+PASS reaction reliability across cancelled transfers, mode changes and a request pending at match start; reaction resumes once in the final viewer
+PASS actual App: downloaded guest leaves/rejoins with saved name/photo, a scan retry, ROM joins the Download Play room, four host close/reopen cycles and no extra download
+PASS lobby portraits: six public presets centered at readable size, all eight rows contained, names/badges/footer untouched
+PASS lobby portrait cache: unavailable photo, arrival, replacement and slot reuse refresh the crop without changing photo bytes
+PASS portrait scaling: wide/tall crops preserve aspect, empty photos and screen edges stay bounded
+PASS chat pixel scrolling: stylus drag, scrollbar thumb/track, both bounds, partial bubble clipping, new-message anchoring, history eviction, empty history, release over controls and actual blue/gray palette
+PASS maximum chat text: all 96 wide characters retained, ten word-wrapped lines, first/last lines readable at both scroll bounds with the larger font
+PASS mixed-room round export: ROM host and ROM guest save all nine images once, Download Play cannot save, navigation/chat stay live and both complete after the host returns the room to the lobby
+PASS Animation round export: every frame of all three chains is saved in order while playback continues; missing SD reports 0/9 and leaves all earlier files intact
+PASS saved animation replay after leaving/reopening: exact persisted chain/frame order, 400 ms timing, looping, keyboard/stylus play-pause and frame stepping, navigation, refresh, skipped frames, clock wrap and a fresh App without the old archive
+PASS Normal round export: Save all drawings works while a caption is displayed and includes the image from every chain, skipping all text entries
+PASS text-only results disable round export and skip its keyboard focus; menu cancellation consumes Select without aborting the room
+PASS starting a new game cancels an unfinished export with its saved count and releases the old round before another image collection is created
+PASS guest signal UI: all four exact DS badges, lobby/chat/composer/search/link/settings/results/rejoin, shifted Log and Chat controls, no touch action, zero on lost link, hidden while drawing a stroke and no canvas changes
+PASS host lobby: eight long names, per-guest AID-to-player mapping, distinct ROM/DL badges and readiness controls without overlapping signal icons
+PASS ROM home X and stylus shortcut: saved drawing viewer, exact loaded pixels, filename/count, navigation bounds, refresh, empty folder, B/back and runtime limited-player exclusion
+PASS saved animations: eight independent eight-frame sequences, exact pixels and frame order after a fresh reader, preserved 400 ms timing, all 64 standard BMPs retained, grouped gallery ordering, boundaries and old still compatibility
+PASS damaged saved animations: gaps and missing frames, no stale pixels, surviving stills remain browsable, missing IDs stay reserved, CRC/version/count/timing/duplicate/trailing-data validation and recovery to other saves
+PASS animation save lifecycle: cancellation keeps completed sequences and frames, releases the archive, removes partial temporary files, refuses invalid timing and preserves a conflicting existing sequence
+PASS actual App mixed room: touch keyboard/digits/symbols, incoming Mii notification, tap-to-open, unread count/expiry, bubble ownership, scroll preservation, draft back/cancel, phase closing and chat during results navigation
+PASS full-round export: all 64 images, every pixel, chain/frame order independent of arrival order, raw/compressed images, changing decode scratch, bounded updates, monotonic progress, duplicate-request blocking and completion after Session archive release
+PASS batch export errors: unavailable SD, mid-round full disk and missing image report the exact saved count, completed files survive, temporary files are removed, existing files stay intact and cancellation releases archive ownership
+PASS normal-round export: every chain's image is saved once, captions are skipped and text-only rounds create no files
+Ran 3 tests in 5.470s
+PASS signal reports: seven independent guests, all four levels, mixed ROM/DL, different clocks and frame rates, packet budget one, loss/duplicates/corruption, ready/start and gameplay
+PASS signal freshness: heartbeat replacement, expiry despite live traffic, delayed reliable report rejection/recovery, immediate physical loss, same-AID rejoin, old connection replay, leave and rehost reset
+PASS signal validation: connection/level/size/sender/age checks, real zero level, wrapping clock, error state, two-second refresh, 250 ms change limit and synchronized timestamp requirement
+PASS compiled Download Play runtime: guest signal interface included; home drawing gallery remains inaccessible
+PASS Download Play cadence: 2 ms service / 16 ms UI, delayed-work reset and 32-bit clock wrap
+PASS real GARTIC_GUEST build: only Normal can be authored locally; all eight extra host programs load and validate on demand
+PASS compiled Download Play reactions: stylus hold picker, release capture, fifth middle-finger choice and drag cancellation
+PASS compiled Download Play App: chat notification/log, complete printable keyboard, 96-character bound, preserved draft/game input, Send acknowledgment, own bubble and drawing-phase exclusion
+PASS actual App signal source: host receives ROM guest one bar and Download Play guest two bars despite its own three-bar receive readings; both rendered icons match each guest pixel for pixel
+PASS actual App live updates: all levels in both directions, idle refresh, chat/composer remain live and disconnect clears the host's icon immediately
+PASS download screen reuses identical pixels while wireless ticks continue; connection changes survive non-drawing service and repaint immediately
+PASS cached download progress, final-command label, failure, retry, cancel and home navigation remain responsive
+PASS cached download automatically tears down and opens its bound game room on delivery
+PASS idle screen retained for 120 frames; deferred input reaches the next displayed frame with exact reference pixels
+PASS idle wireless/chat pixels follow peer changes, signal updates, toast expiry, new reactions and a stationary stylus hold
+PASS displayed countdown seconds update on time; service-only reveal waits for actual drawing before acknowledgment
+PASS Sending and Waiting countdown seconds and expiry refresh without input or network revisions
+PASS eight-player maximum render snapshot: last-row photo readiness, independent peer signal changes and stale-signal expiry match fresh pixels
+PASS asynchronous save progress/completion/notice expiry and persisted gallery animation, looping, pause and manual stepping retain exact reference pixels
+host layout audit: 390 screen pairs, 0 violations
+PASS host UI layout: full screen bounds, visible text separation, controls and signal clearance
+guest layout audit: 329 screen pairs, 0 violations
+PASS guest UI layout: full screen bounds, visible text separation, controls and signal clearance
+PASS Public avatar menu: touch reaches all 231 choices in numbered order, including every page and extras subtab
+PASS Public avatar menu: original adjustment directions, all limits, independent colors, neutral rotations, undo and button controls
+PASS every creator color and body value; hidden imported metadata survives edits without exposed profile controls
+PASS creator focus: Shirt-to-Body restores D-pad control; undo returns to the selected part's page
+PASS creator workflow, facial hair and visual mole selection, drag sliders with gesture undo, single exit action
+PASS live menu cache matches fresh rendering across categories, parts, colors, controls, undo, pages, body and profile
+PASS original portrait palette, six distinct presets and photo round trips
+PASS actual App keyboard: all printable ASCII via touch, Shift, digits, page switches, delete, D-pad/A, name confirmation, and 10/120-character boundaries
+PASS Wii import flow: direct wireless search, animated search, user selection, association/name handshake, connected OK, waiting and received-Mii OK
+PASS Wii receipt remains active behind confirmation, no Wii-close wait, stale touch/A cannot skip received screen, final exchange protected
+PASS Wii capture/save: exact valid/rejected records exported once, field diagnostics, cancel/retry cleanup, four-Wii selection and profile/photo/BMP preserved
+PASS Mii exit dialog: single Exit button, B/START entry, Save, Continue without saving, Cancel, D-pad focus and blocked underlying controls
+PASS wireless UI: six independently centered reference lines, eight-cell clockwise chase, independent center and four visible bar levels
+PASS drawing: all 16 colors and three brush widths through actual touch input, with no palette marks or lost releases
+PASS drawing: palette dismiss, D-pad color selection, brush shortcut, and toolbar-to-canvas drags preserve pixels and undo history
+PASS drawing: eraser retains pen color; undo restores erased/cleared strokes; clear defaults to Cancel and blocks underlying tools
+PASS drawing: B/Select use a cancel-first exit dialog; hidden Done never submits, and explicit Leave closes the drawing
+PASS drawing: all 256x160 canvas pixels remain editable and display unchanged; toolbar crossings do not bridge strokes; packed image format stays intact
+PASS drawing: shared deadline closes tools, clear and leave dialogs and submits the original canvas even with a simultaneous confirm press
+PASS actual ARM9 queue stores independent recipient/timing policy per frame, preserves bytes and ordinary game polling, and rejects invalid/full sends
+PASS actual ARM9 native reply omits private AID/padding, preserves the native port bytes and FCS sizing, rejects bad/full sends, and leaves normal guest replies unchanged
+PASS actual ARM9 Download Play producer allows one unfinished command and backpressures 1000 extra attempts without flooding or queue rejections
+PASS actual ARM9 Download Play cancellation mode and failed allocation cannot claim a transmit credit
+Ran 3 tests in 1.769s
+Ran 3 tests in 1.622s
+PASS actual Radio/ARM9: header-only CF-Ack is liveness only; zero/80 bootstrap flags complete the name and RSA exchange
+PASS hardware-sized stock name replies reach the actual Radio/driver handshake without truncation
+PASS actual Radio changes from firmware timing to station timing after the station name, keeping stock reply filters
+PASS actual Radio/ARM9: four mixed firmware reply forms share one host, correct per-MAC routing and signature ACKs
+PASS actual Radio: seven concurrent MAC identities on one AP, isolated retry, shared immutable guest/token, confirmed idle and cleanup before game-room startup
+PASS actual Radio: busy command credit cannot count as a send, and complete downloads retain their bound payload until radio drain
+PASS actual Radio: waits for idle and completed host setup, six immediate rehosts, installed discovery of both room types, bound guest discovery and disconnect detection
+PASS actual Radio/ARM9: seven-client CMD/REPLY sizing, idle polls, targeted host packets, own-AID filtering and verified guest replies
+PASS actual Radio/ARM9 Wii path: 44-byte beacons of types 0/1, GGID isolation, native SSID, AID7 addressing, real host dispatcher, complete receipt and clean restart
+PASS offline power: delayed shutdown, restart/rehost/scan, cancelled teardown and ARM7 acknowledgment guard
+PASS actual ARM7 queued recipient masks, independent reply slots and timing survive retries and disconnects
+PASS actual ARM7 CMD polls only associated guest AIDs and allocates matching reply slots
+PASS firmware timing matches the station capture; station/game timing is restored without losing stock RX filters
+PASS actual ARM7 association: wire AID, rates, reassociation, malformed and unauthenticated requests
+PASS actual ARM7: Download Play retains regular CF-Ack and empty replies; ordinary host/client/idle filters remain scoped
+PASS actual ARM7 active-power policy inhibits post-beacon automatic sleep and preserves unrelated control bits
+PASS actual ARM7 RX: zero/negative DMA lengths, odd/wrapped copies, empty records, corrupt lengths and adjacent TX cursors
+PASS ARM7 nested transmit flush cannot consume the empty stop marker or advance read beyond write
+PASS ARM7 interrupt at transmit dispatch cannot consume a different packet with a stale frame type
+PASS ARM7 busy and interrupt-context queue paths preserve IME and keep queued commands intact
+PASS actual ARM7 Download Play credit survives hardware retries and releases exactly once at final completion
+PASS pending old command IRQ cannot release or overwrite a queued Download Play command; retry exhaustion reports failure
+PASS actual ARM7 queued and in-flight cancellation drain the old AP exactly once before rehosting
+PASS actual ARM7 leaving an ordinary game room discards stale commands without fabricating a Download Play completion
+Ran 3 tests in 5.733s
+PASS station codec: independent C++ decoding, token boundaries, long runs, distant/overlapping matches, random bytes, truncation, bounds and output canaries
+PASS compressed Download Play payload: complete decoded layout validation, host binding and CRC after decompression, repeat binding, immutable resource, every other guest byte identical and release
+PASS blue UI: shared readable body font, contrasting Back/Cancel buttons, footer bounds, bounded long text fields and unchanged drawing palette
+PASS public home rendering is deterministic for each focus state
+PASS revised connection guide: all instructional lines fit, Local/Download Play navigation and Back input preserved; menu, Mii, preset, import, mode-grid and long-input render captures
+PASS Download Play UI: refreshed name/preset screens, original keyboard and preset controls, blue Back button
+PASS delayed packet from a departed player cannot block a fresh Hello or profile on the same endpoint
+PASS eight distinct portraits: guest uploads, host redistribution, exact pixel equality, loss/duplicates/corruption, one-packet budget, host edit/guest rejoin and Start barrier
+PASS drawing, undo, edges, packed images, standard CRC32
+PASS lossless image codec: blank 320 bytes, two-stroke drawing 1292 bytes, raw fallback, bounded malformed decoding
+PASS millisecond clocks at 60/30/20 FPS in both host roles, different boot times, clock wrap and delayed round commits
+PASS synchronized host presets, writing/drawing expiry, empty timeout text, full uploads after expiry
+PASS untimed preset stays open with healthy heartbeats
+PASS complete guest cache, monotonic progress, display acknowledgment lock, ten-byte reveal navigation
+PASS complete 2-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 14213 ms, 0 retries
+PASS complete 3-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 23308 ms, 0 retries
+PASS complete 4-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 45493 ms, 0 retries
+PASS complete 5-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 59144 ms, 0 retries
+PASS complete 6-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 93382 ms, 0 retries
+PASS complete 7-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 116077 ms, 0 retries
+PASS complete 8-player game, 0% loss, 0% duplicates, 0/1000 corrupt frames, budget 4; 179674 ms, 0 retries
+PASS complete 4-player game, 18% loss, 25% duplicates, 5/1000 corrupt frames, budget 4; 148700 ms, 2066 retries
+PASS complete 8-player game, 10% loss, 12% duplicates, 2/1000 corrupt frames, budget 4; 372828 ms, 8710 retries
+PASS complete 8-player download-bound game, 10% loss, 12% duplicates, 2/1000 corrupt frames, budget 1; 881145 ms, 14466 retries
+PASS consecutive eight-player download-bound matches reuse the lobby, reset readiness, and replace all 64 cached results under loss/duplicates/corruption
+PASS disconnect abort reaches remaining guest
+PASS guest ends the game promptly, including under loss and duplicate replies
+PASS host abort remains the reason on every console without a leave echo
+PASS lobby departure preserves participant names and compacts slots
+PASS 10,000 malformed wire packets rejected
+PASS Download Play room rejects wrong-token/wrong-build limited guests, accepts a matching guest, synchronizes clocks and clears binding for ordinary rooms
+All portable game/transport tests passed.
+PASS full eight-player Download Play room: a fresh installed ROM replaces a departed guest and Start is not blocked by the obsolete download quota
+PASS continuous Download Play: three existing guests, a second batch of four, retained room binding, all eight rejoin and start
+PASS Mint Plaza profile flow: editor saves/cancels, blank names blocked, appearance shared, guest setup gates joining, and guest departure reaches host
+PASS Download Play menu handles missing assets, cancellation and return to ordinary hosting (radio stub)
+PASS actual App automatically tears down download radio, advertises bound room, joins launched guest and synchronizes clocks
+PASS automatic App handoff preserves room token and rejects a guest bound to a different download
+PASS actual App: one broadcast session, seven completions, isolated retry, guest waiting/recovery and eight-player synchronized lobby
+PASS actual App opens a smaller room early; missing downloaded guests block Start until the host explicitly uses joined players
+PASS actual App at unequal 60/30 FPS and boot times: settings, synchronized expiry, automatic text/drawings, clear dialog expiry, cached screens and navigation lock (radio stub)
+PASS compiled guest enforces name/preset/client flow and has no host or practice entry point
+Ran 3 tests in 1.552s
+Ran 2 tests in 11.288s
+PASS Download Play package CRCs/ranges/truncation, 490-byte blocks, guest binding and duplicate-record rejection
+PASS embedded payload stays immutable, copies only guest, binds fresh nonces and releases memory on reset/error
+PASS scripted Download Play receiver: bootstrap/menu/game, retries, duplicate ACKs, large transfers, wrap, cancel, timeout and beacon checksums
+PASS seven distinct scripted receivers reuse one bound payload, survive both boot disconnects/loss/wrap, reject duplicates and preserve the completed count on retry
+PASS station port-1 acknowledgements with nonzero leftover data and response-counted idle handoffs
+PASS delayed receiver readiness, short dummy liveness and complete resumed station/game transfer
+PASS station failure preserves menu progress and exact failed phase instead of showing bootstrap 99 percent
+PASS menu choice may wait over a minute with valid replies, then download; silence still times out, including clock wrap
+PASS full bootstrap/menu/game transfer without either final reply, with loss and timer wrap
+PASS guest boots after one terminator and no final ACK; host completes after selected receiver leaves
+PASS guest boot disconnect with send backpressure, lost replies and timer wrap
+PASS disconnect cannot complete incomplete data, an unassociated terminator queue or a failed terminator send
+PASS only selected receiver departure completes handoff, including the silence-deadline frame
+PASS full name-request fallback, bootstrap flags 00/01/80/81, loss/wrap, reassociation and exact guest bytes; port-zero cannot ACK station data
+PASS short dummy replies preserve liveness without advancing transfer or defeating the progress timeout
+PASS Python-built bundle with the compiled native guest parses in C++
+Download Play portable tests passed. No stock-firmware boot claim.
+PASS departed station handoff requires all reconstructed bytes, final terminator and hardware drain; early disconnection cannot complete a download
+PASS only missing active receivers trigger transport slowdown; stalled reception recovers with every byte preserved
+PASS 2/8/17 ms Download Play service: one and seven receivers, reconstruction, loss/queue rejection, reconnecting AIDs, shared payload and preserved two/32-send acknowledgements
+PASS early signed managers stay alive until every firmware launch is complete
+PASS mixed short-only and extended-only firmware name requests share the gather barrier; signed managers receive only the reference short request
+PASS one vs seven receivers: 913 vs 2353 wire packets; seven with loss 2770; 640 shared game packets
+PASS 2 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 3 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 4 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 5 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 6 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS 7 mixed firmware wire profiles, both documented counter layouts, concurrent cohorts, exact files and AID remaps
+PASS early firmware receivers receive name requests immediately; the signature barrier still waits for every selected association and all name fragments
+PASS per-MAC reconnects, independent ACK/loss/duplicate handling, failed-guest retry, seven-guest beacon and smaller group
+PASS beacon and packet budgets agree; former budget predicts the observed 97% boundary
+PASS receiver completion survives old requests/duplicate Done, sends final command, and awaits reassociation
+PASS signed-startup departure needs GotAll and a queued Final for the selected peer; early, failed and unrelated departures cannot advance
+PASS missing signed-station reconnect becomes retryable after 60 seconds, including clock wrap; initial discovery remains open
+PASS independent beacon-sized receiver reconstructs 5 startup blocks and both exact CPU images
+PASS actual DSWiFi dispatcher: stock REPLY source MAC, ordinary framing, invalid client IDs release locks and interrupts
+PASS actual ARM9 Download Play telemetry and drain check require both terminal completion and an empty queue
