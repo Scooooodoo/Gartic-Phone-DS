@@ -1,0 +1,41 @@
+name: Publish verified v0.8.24 release
+on:
+  push:
+    branches:
+      - 'release-assets/v0.8.24'
+    paths:
+      - '.github/workflows/publish-verified-release.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publish-v0.8.24
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: 'v0.8.24'
+      SOURCE_COMMIT: 'f91a784bfbfd903385000e81623741fc779fe230'
+      ASSET: 'Gartic-Phone-DS-v0.8.24-homebrew.zip'
+      ASSET_SHA256: 'ffa114ac4e611dd94528b1c87b7ca9579269d666d74eab3a8d2aacddc2d936f8'
+      TITLE: 'Gartic Phone DS v0.8.24 public-source edition'
+    steps:
+      - name: Verify and publish the reviewed resource-free homebrew
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha | grep -Fx "$SOURCE_COMMIT"
+          for file in "$ASSET" SHA256SUMS.txt RELEASE_NOTES.md; do
+            gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.release/$file" -f ref="$GITHUB_SHA" > "$file"
+          done
+          printf '%s  %s\n' "$ASSET_SHA256" "$ASSET" | sha256sum -c -
+          mkdir checked
+          unzip -q "$ASSET" -d checked
+          (cd checked && sha256sum -c ../SHA256SUMS.txt)
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$TAG" "$ASSET" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title "$TITLE" --notes-file RELEASE_NOTES.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
