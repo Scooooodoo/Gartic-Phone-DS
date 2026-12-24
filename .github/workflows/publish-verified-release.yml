@@ -26,8 +26,11 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha | grep -Fx "$SOURCE_COMMIT"
+          git init --quiet reviewed
+          git -C reviewed fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git -C reviewed rev-parse FETCH_HEAD | grep -Fx "$GITHUB_SHA"
           for file in "$ASSET" SHA256SUMS.txt RELEASE_NOTES.md; do
-            gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/.release/$file" -f ref="$GITHUB_SHA" > "$file"
+            git -C reviewed show "FETCH_HEAD:.release/$file" > "$file"
           done
           printf '%s  %s\n' "$ASSET_SHA256" "$ASSET" | sha256sum -c -
           mkdir checked
